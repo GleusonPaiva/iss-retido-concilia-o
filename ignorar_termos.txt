@@ -1,0 +1,13 @@
+# Arquivo de bloqueio de palavras (Falso ISS)
+# Coloque uma palavra por linha. Palavras com essas letras serao ignoradas pelo relatorio.
+
+# Exemplos de palavras que ja estao bloqueadas por padrao no codigo e voce nao precisa colocar aqui:
+# PIS
+# COFINS
+# SERVICOS PRESTADO
+# MATERIAL
+# COMISSAO
+# EMISSAO CERTIF
+
+# Se futuramente aparecer uma nova palavra indesejada (como "LIXEIRA" por exemplo), 
+# basta adiciona-la nas linhas de baixo:

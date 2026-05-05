@@ -1,0 +1,43 @@
+# ============================================================
+#  .gitignore — Projeto GRAFICA (ISS Retido Conferência)
+# ============================================================
+
+# --- Executáveis compilados (muito grandes para o repositório) ---
+*.exe
+*.dll
+*.pyd
+
+# --- Build / dist do PyInstaller ---
+build/
+dist/
+*.spec
+
+# --- Relatório gerado (saída do script, não é fonte) ---
+Relatorio_Conferencia_ISS.xlsx
+
+# --- Logs de execução ---
+*.log
+
+# --- Python cache ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# --- Ambientes virtuais ---
+venv/
+.venv/
+env/
+.env/
+
+# --- Editor VS Code ---
+.vscode/
+
+# --- Arquivos temporários do Windows / Office ---
+~$*
+Thumbs.db
+desktop.ini
+
+# NOTA: As pastas RAZAO ISS/ e PAGAMENTOS FINANCEIRO/ contém dados
+# fictícios para demonstração e SÃO versionadas intencionalmente.
