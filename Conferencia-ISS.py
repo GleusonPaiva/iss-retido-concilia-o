@@ -74,8 +74,20 @@ PASTA_ATUAL = _encontrar_base(_base_inicial)
 
 NOME_PASTA_PAI = os.path.basename(PASTA_ATUAL)
 
-# Senha padrão para arquivos PPB
-SENHA_XLS = "ccf2020"
+def carregar_senha_local(pasta_base, padrao="senha_ficticia_2026"):
+    """Lê a senha de um arquivo local ignorado pelo Git (para uso real)."""
+    arquivo = os.path.join(pasta_base, "config_senha.txt")
+    if os.path.exists(arquivo):
+        try:
+            with open(arquivo, "r", encoding="utf-8") as f:
+                senha = f.read().strip()
+                if senha:
+                    return senha
+        except: pass
+    return padrao
+
+# Senha padrão para arquivos PPB (Tenta ler do local, senão usa a demo)
+SENHA_XLS = carregar_senha_local(PASTA_ATUAL)
 
 # Termos para filtrar ISS no histórico do PPB
 FILTROS_ISS = ["ISS", "ISS NF", "ISS RPA", "ISS PROPRIO", "RETENCAO", "RETENÇÃO", "I.S.S.", "RETIDO", "RETENCAO ISS"]

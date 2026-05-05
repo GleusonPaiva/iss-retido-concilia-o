@@ -31,9 +31,9 @@ EMPRESA DEMO\
   │
   └── PAGAMENTOS FINANCEIRO\
         ├── 01 PAGAMENTOS JANEIRO 2025\
-        │     └── PPB_01_JAN_2025.xlsx    [FICTÍCIO, senha: ccf2020]
+        │     └── PPB_01_JAN_2025.xlsx    [FICTÍCIO, senha: senha_ficticia_2026]
         ├── 02 PAGAMENTOS FEVEREIRO 2025\
-        │     └── PPB_02_FEV_2025.xlsx    [FICTÍCIO, senha: ccf2020]
+        │     └── PPB_02_FEV_2025.xlsx    [FICTÍCIO, senha: senha_ficticia_2026]
         └── ... (demais meses)
 ```
 
@@ -56,7 +56,7 @@ pip install pandas openpyxl xlrd msoffcrypto-tool pywin32
 | `pandas` | Manipulação de dados |
 | `openpyxl` | Geração do relatório Excel |
 | `xlrd` | Leitura dos PPBs descriptografados |
-| `msoffcrypto-tool` | Descriptografia dos arquivos PPB (senha `ccf2020`) |
+| `msoffcrypto-tool` | Descriptografia dos arquivos PPB (senha `senha_ficticia_2026`) |
 | `pywin32` | Leitura do Razão ISS via Excel COM |
 | `tkinter` | Interface gráfica (já inclusa no Python) |
 

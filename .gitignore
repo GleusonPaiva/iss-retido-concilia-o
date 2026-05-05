@@ -15,8 +15,9 @@ dist/
 # --- Relatório gerado (saída do script, não é fonte) ---
 Relatorio_Conferencia_ISS.xlsx
 
-# --- Logs de execução ---
+# --- Logs e Configurações locais ---
 *.log
+config_senha.txt
 
 # --- Python cache ---
 __pycache__/
