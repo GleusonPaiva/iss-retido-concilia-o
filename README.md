@@ -1,4 +1,4 @@
-# 🏢 Conferência de ISS Retido — GRAFICA
+# 🏢 Conferência de ISS Retido — EMPRESA DEMO
 
 > Ferramenta de auditoria fiscal automatizada para cruzamento de **ISS Retido** entre o Razão Contábil e os Pagamentos Financeiros.
 
@@ -6,7 +6,7 @@
 
 ## 📋 Sobre o Projeto
 
-Este projeto automatiza a **conferência de ISS Retido** da entidade **GRAFICA**, cruzando:
+Este projeto automatiza a **conferência de ISS Retido** da entidade **EMPRESA DEMO**, cruzando:
 
 - **Razão ISS** → Planilha contábil (sem senha) com todos os lançamentos de ISS do sistema.
 - **PPB Financeiro** → Planilhas de pagamentos protegidas (`PPB*.xls`), pesquisadas recursivamente dentro da pasta `PAGAMENTOS FINANCEIRO`.
@@ -20,20 +20,20 @@ O relatório gerado (`Relatorio_Conferencia_ISS.xlsx`) aponta, para cada NF do R
 ## 🗂️ Estrutura de Pastas
 
 ```
-GRAFICA\
+EMPRESA DEMO\
   ├── Conferencia-ISS.py          ← Script principal (Python)
   ├── ignorar_termos.txt          ← Filtros customizados pelo usuário
   ├── .gitignore
   ├── README.md
   │
   ├── RAZAO ISS\
-  │     └── Razão.xls             ← Planilha do Razão ISS (sem senha) [FICTÍCIO]
+  │     └── Razão.xlsx            ← Planilha do Razão ISS (sem senha) [FICTÍCIO]
   │
   └── PAGAMENTOS FINANCEIRO\
         ├── 01 PAGAMENTOS JANEIRO 2025\
-        │     └── PPB_JAN_2025.xls    [FICTÍCIO, senha: ccf2020]
+        │     └── PPB_01_JAN_2025.xlsx    [FICTÍCIO, senha: ccf2020]
         ├── 02 PAGAMENTOS FEVEREIRO 2025\
-        │     └── PPB_FEV_2025.xls    [FICTÍCIO, senha: ccf2020]
+        │     └── PPB_02_FEV_2025.xlsx    [FICTÍCIO, senha: ccf2020]
         └── ... (demais meses)
 ```
 
@@ -132,7 +132,7 @@ O arquivo `Relatorio_Conferencia_ISS.xlsx` contém 4 abas:
 | `Financeiro ISS` | Pagamentos de ISS extraídos dos PPBs |
 | `ISS Sem Match` | Pagamentos do financeiro sem correspondência no Razão |
 
-**Formatação Visual (IECH Standard):**
+**Formatação Visual:**
 - Cabeçalho azul (`#4F81BD`) com fonte branca
 - Linhas alternadas (zebra) em `#DCE6F1`
 - Status `✅ OK` → verde | Status `⚠️` → vermelho
@@ -162,26 +162,25 @@ Para gerar o executável `.exe`:
 ```bash
 pyinstaller --onefile --noconsole ^
   --hidden-import=win32timezone ^
-  --name="GRAFICA_2026" ^
+  --name="Conferencia-ISS" ^
   Conferencia-ISS.py
 ```
 
-O arquivo gerado estará em `dist\GRAFICA_2026.exe`. Mova-o para a pasta raiz do projeto.
+O arquivo gerado estará em `dist\Conferencia-ISS.exe`. Mova-o para a pasta raiz do projeto.
 
 ---
 
 ## 🗺️ Mapa de Empresas (MAPA_FIRMAS)
 
-O script normaliza automaticamente variantes de nomes de empresas encontradas nos PPBs:
+O script normaliza automaticamente variantes de nomes encontradas nos PPBs:
 
 | Variante no PPB | Nome Normalizado |
 |---|---|
-| `GRAFICA`, `GRÁFICA` | `GRAFICA` |
-| `CHRISTUS`, `IECH` | `EDUCACIONAL CHRISTUS` |
-| `VALE` | `AUTO VALE` |
-| `LCR`, `CONSTRUTORA LCR` | `LCR COMERCIO` |
-| `ORAL CENTR` | `ORAL CENTER` |
-| `ST. MARIA` | `SANTA MARIA` |
+| `EMP SERV`, `EMP. SERV.` | `EMPRESA DE SERVICOS` |
+| `ESCOLA A`, `ESCOLA ALFA` | `ESCOLA ALFA DEMO` |
+| `CONSTRUTORA X` | `CONSTRUTORA DEMO` |
+| `CLINICA B`, `CLINICA BETA` | `CLINICA BETA DEMO` |
+| `COMERCIO Y` | `COMERCIO DEMO` |
 | ... | ... |
 
 ---
